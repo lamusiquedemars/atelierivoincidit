@@ -84,7 +84,7 @@ class ContactController extends Controller
         return redirect()
             ->route('contact')
             ->with('contact_submission_success', true)
-            ->with('status', 'Votre message a bien été enregistré. Nous le traitons depuis l’administration.');
+            ->with('status', 'Merci, j’ai bien reçu votre message. Je vous répondrai dans les plus brefs délais.');
     }
 
     /** @return array<string, string>|array{} */

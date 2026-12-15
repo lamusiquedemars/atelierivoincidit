@@ -410,7 +410,9 @@ class PublicSiteTest extends TestCase
         $this->post('/contact', [
             'email' => 'ivo@example.test',
             'message' => 'Bonjour depuis le formulaire.',
-        ])->assertRedirect('/contact');
+        ])
+            ->assertRedirect('/contact')
+            ->assertSessionHas('status', 'Merci, j’ai bien reçu votre message. Je vous répondrai dans les plus brefs délais.');
 
         $this->assertDatabaseHas(Inquiry::class, [
             'email' => 'ivo@example.test',
